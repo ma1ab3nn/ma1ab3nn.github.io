@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mala Benn, engineering leader. How I lead, impact, experience, talks and contact.">
+<title>Mala Benn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: mobile-first single page, product-style. Greyscale with one restrained blue accent, used only for links and key numbers. One sans (Geist) for everything. */
+:root {
+  --bg: #fbfbfc;
+  --surface: #ffffff;
+  --ink: #101114;
+  --muted: #62656c;
+  --faint: #8b8e95;
+  --line: #e6e7ea;
+  --accent: #2f5bd3;
+  --tbc: #8a5300;
+  --tbc-soft: #fcf0dc;
+  --sans: "Geist", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0d0f; --surface: #141518; --ink: #ededf0; --muted: #a0a3ab; --faint: #757882; --line: #24262b;
+    --accent: #8aa8ff; --tbc: #f0b55a; --tbc-soft: #2e2212; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0d0f; --surface: #141518; --ink: #ededf0; --muted: #a0a3ab; --faint: #757882; --line: #24262b;
+  --accent: #8aa8ff; --tbc: #f0b55a; --tbc-soft: #2e2212; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; font-feature-settings: "ss01";
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+/* Gentle fade-ins: visible at rest; JS adds .in as an element scrolls into view. */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero-grid > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.hero-grid > :nth-child(2) { animation-delay: .1s; }
+.in { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-grid > *, .in { animation: none; } }
+
+/* Draft markers (remove before going live) */
+.draft { background: var(--tbc-soft); border-bottom: 1px solid var(--line); font-size: 14px; }
+.draft .wrap { padding-block: 10px; }
+.draft b { color: var(--tbc); font-weight: 600; }
+.tbc { background: var(--tbc-soft); border-bottom: 1.5px dashed var(--tbc); padding: 0 3px; border-radius: 2px; color: var(--ink); }
+.tbc-tag { font-size: 12px; font-weight: 500; color: var(--tbc); border: 1px solid var(--tbc); border-radius: 4px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; vertical-align: 1px; }
+
+/* Header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.mark { font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+nav a:hover { color: var(--ink); }
+@media (max-width: 640px) { nav .opt { display: none; } nav { gap: 16px; } }
+
+/* Labels */
+.label-sm { font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+
+/* Hero */
+.hero .wrap { padding-block: 56px 64px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (min-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; } .hero .wrap { padding-block: 96px 88px; } }
+.hero h1 { font-size: clamp(44px, 8vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: 1; margin: 0; }
+.role-line { font-size: clamp(19px, 2.4vw, 22px); color: var(--muted); margin: 12px 0 28px; letter-spacing: -.01em; }
+.pitch { font-size: clamp(22px, 3.2vw, 30px); font-weight: 500; letter-spacing: -.025em; line-height: 1.25; margin: 0; max-width: 24em; text-wrap: balance; }
+.hero-proof { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; max-width: 36em; }
+.hero-proof li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; color: var(--muted); font-size: 16px; }
+.hero-proof li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); margin-top: 10px; }
+.next { margin-top: 28px; font-size: 15px; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--surface); }
+.next::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.photo { aspect-ratio: 4 / 5; max-width: 100%; width: 100%; border-radius: 14px; border: 1.5px dashed var(--line); background: var(--surface); display: grid; place-items: center; text-align: center; padding: 20px; color: var(--faint); font-size: 14px; }
+@media (max-width: 859px) { .photo { max-width: 200px; order: -1; } }
+.photo-img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 14px; background: var(--surface); }
+@media (max-width: 859px) { .photo-img { max-width: 180px; order: -1; } }
+
+/* Sections */
+section.block { border-top: 1px solid var(--line); }
+section.block > .wrap { padding-block: 64px; }
+@media (min-width: 860px) { section.block > .wrap { padding-block: 96px; } }
+.sec-head { display: grid; gap: 12px; margin-bottom: 40px; max-width: 44em; }
+h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h3 { font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; margin: 0; }
+.intro { color: var(--muted); margin: 0; font-size: 18px; }
+
+/* Principles */
+.principles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.principle { display: grid; gap: 8px; padding-block: 28px; border-top: 1px solid var(--line); }
+.principle p { margin: 0; color: var(--muted); max-width: 42em; }
+@media (min-width: 860px) {
+  .principle { grid-template-columns: 320px minmax(0, 1fr); gap: 40px; }
+}
+
+.quotes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
+@media (min-width: 860px) { .quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.quote { margin: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 24px; display: grid; gap: 16px; align-content: space-between; }
+.quote blockquote { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.quote figcaption { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
+.quote figcaption b { color: var(--ink); font-weight: 600; }
+
+/* Impact */
+.impact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+@media (min-width: 860px) { .impact { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.impact .item { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line); }
+.impact .num { font-size: clamp(36px, 5vw, 52px); font-weight: 600; letter-spacing: -.045em; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.impact .num small { font-size: .42em; letter-spacing: -.01em; font-weight: 500; }
+.impact .lbl { font-size: 15px; color: var(--muted); line-height: 1.45; }
+
+/* Experience */
+.roles { display: grid; }
+.role { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 28px; border-top: 1px solid var(--line); }
+@media (min-width: 720px) { .role { grid-template-columns: 170px minmax(0, 1fr); gap: 32px; } }
+.when { font-size: 14px; color: var(--faint); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.org { color: var(--muted); font-size: 15px; margin: 2px 0 12px; }
+.role ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; max-width: 44em; }
+.role li::marker { color: var(--faint); }
+.role .short { margin: 0; color: var(--muted); max-width: 44em; }
+details.earlier { border-top: 1px solid var(--line); }
+details.earlier summary { cursor: pointer; padding-block: 22px; font-weight: 500; list-style: none; display: flex; gap: 10px; align-items: center; }
+details.earlier summary::-webkit-details-marker { display: none; }
+details.earlier summary::before { content: "+"; color: var(--faint); width: 1ch; }
+details.earlier[open] summary::before { content: "−"; }
+.cv-row { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 28px; margin-top: 8px; }
+.cv-row .quals { color: var(--muted); font-size: 15px; max-width: 44em; margin: 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--faint); }
+
+/* Projects and talks */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { border: 1.5px dashed var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 8px; align-content: start; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.sub { display: grid; gap: 20px; margin-top: 48px; }
+.sec-head + .sub { margin-top: 0; }
+.feature { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 24px; display: grid; gap: 10px; max-width: 52em; }
+.feature p { margin: 0; color: var(--muted); }
+.feature-kicker { font-size: 13px; color: var(--faint); }
+.runs, .talks { list-style: none; margin: 0; padding: 0; display: grid; }
+.runs { gap: 6px; margin-top: 6px; }
+.runs li, .talks li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.runs li { font-size: 15px; }
+.talks { max-width: 52em; }
+.talks li { padding-block: 12px; border-top: 1px solid var(--line); }
+.talks li:last-child { border-bottom: 1px solid var(--line); }
+.more { margin: 0; color: var(--muted); }
+.community { list-style: none; margin: 0; padding: 0; display: grid; max-width: 52em; }
+.community li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 18px; border-top: 1px solid var(--line); }
+.community li:last-child { border-bottom: 1px solid var(--line); }
+.community h3 { font-size: 17px; }
+.community p { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+@media (min-width: 560px) { .community li { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; } }
+
+/* Contact */
+.contact { display: grid; max-width: 44em; }
+.contact .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 18px; border-top: 1px solid var(--line); align-items: center; }
+@media (min-width: 560px) { .contact .row { grid-template-columns: 120px minmax(0, 1fr) auto; gap: 16px; } }
+.contact dt { color: var(--faint); font-size: 14px; }
+.contact dd { margin: 0; overflow-wrap: anywhere; }
+.copied { font-size: 13px; color: var(--muted); }
+
+footer .wrap { padding-block: 32px 48px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Mala Benn</a>
+    <nav aria-label="Sections">
+      <a href="#how-i-lead">How I lead</a>
+      <a href="#impact" class="opt">Impact</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects" class="opt">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>Mala Benn</h1>
+          <p class="role-line">Engineering leader</p>
+          <p class="pitch">I build engineering teams that ship fast and enjoy the work, and I help them use AI in practical ways.</p>
+          <ul class="hero-proof">
+            <li>25 years in software, from embedded C to leading 80+ engineers</li>
+            <li>Scaled Genio engineering from 28 to 40 engineers, and from one product to several</li>
+            <li>1.39-day lead time and 10+ production deploys a day</li>
+            <li>Engineering eNPS up 39 points in a year</li>
+          </ul>
+          <div class="next">Joining a UK building society as Senior Platform Owner in 2027</div>
+        </div>
+        <img class="photo-img" src="mala-headshot.jpg" width="800" height="1199" alt="Mala Benn">
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how-i-lead">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label-sm">How I lead</div>
+        <h2>Good delivery comes from teams that feel safe, trusted and clear on what matters.</h2>
+        <p class="intro">I came up through the craft and through agile coaching, so I care as much about how a team works as about what it ships. I set engineering strategy with Product and Design so teams know why their work matters. I've led engineering in telecoms, media and ed tech, including regulated payments and consumer credit journeys at Sky.</p>
+      </div>
+      <div class="principles">
+        <div class="principle"><h3>Make it safe to speak up</h3><p>People ask for help, challenge ideas and own mistakes early, because that's how problems surface while they're still cheap. At Genio I turned round engineering engagement: eNPS up 39 points in a year, closing most of the gap with the rest of the company. "I feel comfortable asking my team for help" was consistently one of our strongest scores, and every engineering conference I ran included open, anonymous Q&amp;A with leadership.</p></div>
+        <div class="principle"><h3>Grow people, then get out of the way</h3><p>I lead through engineering managers and principal engineers, and I give people real stages to grow on. At Genio that meant scaling from 28 to 40 engineers, 22 engineer lightning talks across four internal conferences (several went on to speak at Leeds meetups), an interview rota opened to every level with training, an engineering apprenticeship, and the company's first summer internship. At Sky I set up four teams in Chennai and helped them own the work themselves.</p></div>
+        <div class="principle"><h3>Give teams real ownership</h3><p>Teams that own their products all the way to production move faster and care more. Value streams, DevOps and self-service got Genio to a 1.39-day lead time and 10+ production deploys a day.</p></div>
+        <div class="principle"><h3>Make AI practical, and learn it together</h3><p>I created Genio's engineering AI strategy around people learning from each other, not mandates: a cross-functional AI Hack Day, a weekly AI Power Hour where engineers demo their own workflows, and a career framework that now expects AI capability.</p></div>
+        <div class="principle"><h3>Measure systems, not people</h3><p>Outcomes over output, trends over targets, and every speed metric paired with a quality metric. No squad league tables. At Sky we used funnel data and A/B tests to prove changes improved conversion; at Genio, delivery and engagement trends told us whether a change actually helped.</p></div>
+      </div>
+      <div class="quotes" aria-label="Testimonials">
+        <figure class="quote"><blockquote>"One of the best team leaders I have worked with… exceptional at motivating and leading teams and using her social skills to coach the best out of each individual."</blockquote><figcaption><b>John Wilson</b>Worked with Mala on the same team, 2017</figcaption></figure>
+        <figure class="quote"><blockquote>"An expert at anticipating and understanding potential issues, before they would arise… enabled the team to deliver an outstanding product within a challenging timeframe."</blockquote><figcaption><b>Leigh Ciechanowski</b>Worked with Mala at Sky, 2018</figcaption></figure>
+        <figure class="quote"><blockquote>"I would not have learnt as much as I did in my placement year if I wasn't in Mala's team."</blockquote><figcaption><b>Michele Ricciardi</b>Reported to Mala at EchoStar Europe, 2013</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="impact">
+    <div class="wrap">
+      <div class="sec-head"><div class="label-sm">Impact</div></div>
+      <div class="impact">
+        <div class="item"><div class="num">28 → 40</div><div class="lbl">engineers across five product teams at Genio</div></div>
+        <div class="item"><div class="num">1.39<small> days</small></div><div class="lbl">lead time to change, with 10+ production deploys a day</div></div>
+        <div class="item"><div class="num">+39<small> pts</small></div><div class="lbl">engineering eNPS in a year, gap to the company closed from 43 to 8 points</div></div>
+        <div class="item"><div class="num">25M+</div><div class="lbl">monthly sessions on the Sky digital sales products my teams ran</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><div class="label-sm">Experience</div><h2>25 years, from embedded C to Head of Engineering</h2></div>
+      <div class="roles">
+        <article class="role">
+          <div class="when">Apr 2024 – Dec 2026</div>
+          <div>
+            <h3>Head of Engineering</h3>
+            <div class="org">Genio</div>
+            <ul>
+              <li>Set engineering strategy and priorities with Product and Design.</li>
+              <li>Scaled engineering from 28 to 40 engineers across five product teams, and developed the engineering leaders to run them.</li>
+              <li>Led the move from a single-product to a multi-product organisation, delivering two new products and new iOS and Android apps.</li>
+              <li>Reached a 1.39-day lead time to change and 10+ production deployments a day, while strengthening reliability, observability and engineering standards.</li>
+              <li>Created and led the engineering AI strategy, helping teams use AI through workshops, coaching, AI Power Hours, hack days and cross-team pairing.</li>
+              <li>Turned round engineering engagement: eNPS up 39 points in a year, closing the gap to the company from 43 points to 8.</li>
+              <li>Evolved the career framework to raise expectations on technical leadership, AI capability, ownership and impact.</li>
+              <li>Brought in an engineering apprenticeship and launched the company's first summer internship.</li>
+              <li>Engineering across Kotlin, React, TypeScript, AWS and GCP.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Jan 2022 – Apr 2024</div>
+          <div>
+            <h3>Head of Software Engineering, Digital Technology</h3>
+            <div class="org">Sky</div>
+            <ul>
+              <li>Led around 80 engineers across nine teams on consumer digital sales products handling 25M+ monthly sessions.</li>
+              <li>Led digital sales engineering for the launch of Sky Glass in the UK and Republic of Ireland: end-to-end purchase journeys across two markets.</li>
+              <li>Built and ran software in a regulated space covering accounts, payments, recurring subscriptions and consumer credit.</li>
+              <li>Used funnel analysis and A/B testing to find where customers dropped out and prove which changes improved conversion.</li>
+              <li>Set up four engineering teams in Chennai, India, and handed ownership over from UK teams.</li>
+              <li>Improved reliability, delivery predictability and engineering effectiveness across high-volume journeys.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Feb 2021 – Dec 2021</div>
+          <div>
+            <h3>Transformation Manager</h3>
+            <div class="org">Sky</div>
+            <ul>
+              <li>Led technology transformation across a 500+ person organisation, introducing a value-stream aligned operating model.</li>
+              <li>Introduced DevOps and self-service principles so teams could own products through to production.</li>
+            </ul>
+          </div>
+        </article>
+        <details class="earlier">
+          <summary>Earlier roles, 2001 – 2021</summary>
+          <div class="roles">
+            <article class="role">
+              <div class="when">Jan 2016 – Jan 2021</div>
+              <div><h3>Scrum Master Chapter Lead / Scrum Master</h3><div class="org">Sky</div>
+              <p class="short">Led Scrum Master capability across multiple engineering teams, coaching teams and Product Owners.</p></div>
+            </article>
+            <article class="role">
+              <div class="when">Jul 2010 – Jan 2015</div>
+              <div><h3>Team Lead</h3><div class="org">EchoStar Europe / SmarDTV</div>
+              <p class="short">Led software engineering teams: technical delivery, planning, stakeholders and people development.</p></div>
+            </article>
+            <article class="role">
+              <div class="when">Jul 2001 – Jul 2010</div>
+              <div><h3>Software Engineer</h3><div class="org">Eldon Technology</div>
+              <p class="short">Built embedded software products in C on Linux.</p></div>
+            </article>
+          </div>
+        </details>
+        <div class="cv-row">
+          <p class="quals">BSc (Hons) Artificial Intelligence, University of Manchester. Certified SAFe 6 Agilist, ICAgile Certified Agile Coach, Scaled Professional Scrum, PSM I, PSK I.</p>
+          <a class="btn" href="Mala-Benn-CV.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label-sm">Projects and talks</div>
+        <h2>Things I've been working on</h2>
+        <p class="intro">Most of my speaking is round tables and panels, where engineering leaders learn from each other.</p>
+      </div>
+
+      <div class="sub">
+        <div class="label-sm">Talks</div>
+        <article class="feature">
+          <div class="feature-kicker">Round table I designed and run</div>
+          <h3>Leading at a new level</h3>
+          <p>A round table on operating as a senior engineering leader: what stops working as your scope grows, how to decide when there's no right answer, and where to spend your time.</p>
+          <ul class="runs">
+            <li><span class="when">Jun 2026</span><span>LDX3 London (LeadDev)</span></li>
+            <li><span class="when">Oct 2026</span><span>Leeds tech leaders with WRK Digital, hosted by StepChange, about 19 attendees</span></li>
+          </ul>
+        </article>
+        <ul class="talks" aria-label="Other speaking, newest first">
+          <li><span class="when">Sep 2025</span><span>Lhasa</span></li>
+          <li><span class="when">Jun 2025</span><span>Big Data Energy Leeds</span></li>
+          <li><span class="when">May 2025</span><span>More Than a CV podcast with Sean Allen: hiring with a human touch</span></li>
+          <li><span class="when">Nov 2024</span><span><a href="https://www.linkedin.com/posts/jawestwood_dx-techevents-leadership-activity-7264910186149023747-97JN" rel="noopener">WRK Digital: Elevating team happiness and developer experience</a></span></li>
+          <li><span class="when">Nov 2024</span><span><a href="https://www.linkedin.com/posts/malabenn_inclusive-code-the-future-of-diversity-in-activity-7263132981009989634-iY3z" rel="noopener">Fruition: Inclusive Code, the Future of Diversity in Tech</a></span></li>
+          <li><span class="when">Oct 2024</span><span>Ada Lovelace Day (New Redo)</span></li>
+          <li><span class="when">Oct 2024</span><span>Tech Unlocked (Ermysted's)</span></li>
+          <li><span class="when">Sep 2024</span><span>Codurance: Strategies for building and maintaining high-performing engineering teams</span></li>
+          <li><span class="when">Jun 2024</span><span>Ten10: Speed vs Quality</span></li>
+          <li><span class="when">May 2024</span><span>Exalto/BJSS: Building culture and high performance within teams</span></li>
+          <li><span class="when">Mar 2024</span><span>IWD 2024 (AND Digital)</span></li>
+          <li><span class="when">May 2023</span><span>Agile Manchester: Scaling Teams Sustainably</span></li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <div class="label-sm">Community</div>
+        <ul class="community">
+          <li><span class="when">2025 – 2026</span><div><h3>LeedsHack</h3><p>I brought Genio in as a sponsor of the University of Leeds' 24-hour student hackathon, and I led the partnership for two years. In 2025 I wrote the judging criteria: tech for good, mental health and playful whimsy. In 2026 I set the challenge, "Learning Rebooted", and judged it. Sign-ups doubled, and the winner was a debugging game built without AI.</p></div></li>
+          <li><span class="when">2025 – 2026</span><div><h3>Leeds JS</h3><p>I hosted and sponsored the meetup at Genio's Leeds office in July 2025 and April 2026, with a Genio engineer headlining each night. The topics were frontend testing with Playwright, then service workers and PWAs.</p></div></li>
+          <li><span class="when">Nov 2025</span><div><h3>Leeds Mobile</h3><p>I hosted at Genio's office, where a Genio engineer spoke on the life and death of an iOS side project. Across these three meetups, I backed three engineers to give external talks.</p></div></li>
+          <li><span class="when">2024</span><div><h3>Agile Manchester</h3><p>I sat on the programme committee for the three-day, four-track conference, reviewing submissions and shaping themes and keynotes. I was also on the volunteer events team on the day.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <div class="label-sm">Code</div>
+        <p class="intro">In 2024 I did a part-time web development bootcamp alongside my day job. I wanted to stay close to the craft, not go back to hands-on work.</p>
+        <article class="feature">
+          <div class="feature-kicker">Apr – Jul 2024</div>
+          <h3>My bootcamp blog</h3>
+          <p>A static blog built with Eleventy. <a href="https://github.com/ma1ab3nn/eleventy-base-blog" rel="noopener">View the code on GitHub</a></p>
+        </article>
+        <p class="more">Plus <a href="https://github.com/ma1ab3nn" rel="noopener">nine small JavaScript and HTML exercises</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><div class="label-sm">Contact</div><h2>Get in touch</h2></div>
+      <dl class="contact">
+        <div class="row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/malabenn/" rel="noopener">linkedin.com/in/malabenn</a></dd><span></span></div>
+        <div class="row"><dt>Email</dt><dd id="email">malabenn@hotmail.co.uk</dd><span><button class="btn" id="copy-email" type="button">Copy email</button> <span class="copied" id="copied" aria-live="polite"></span></span></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Mala Benn · Engineering leader</div></footer>
+
+<script>
+(function () {
+  // Copy email: set EMAIL once Mala supplies it.
+  var EMAIL = "malabenn@hotmail.co.uk";
+  var btn = document.getElementById('copy-email'), out = document.getElementById('copied'), dd = document.getElementById('email');
+  if (EMAIL) { dd.textContent = EMAIL; btn.disabled = false; }
+  btn.addEventListener('click', function () {
+    var done = function () { out.textContent = 'Copied'; setTimeout(function () { out.textContent = ''; }, 2000); };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(dd); var s = getSelection(); s.removeAllRanges(); s.addRange(r); out.textContent = 'Selected, press Ctrl+C or ⌘C'; };
+    try { navigator.clipboard.writeText(EMAIL).then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  // Gentle fade-ins for content below the fold.
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.sec-head, .principle, .quote, .impact .item, .role, .feature, .talks li, .community li, .contact .row');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.01 });
+  els.forEach(function (el) { if (el.getBoundingClientRect().top > window.innerHeight) io.observe(el); });
+})();
+</script>
+</body>
+</html>
