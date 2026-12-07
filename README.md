@@ -2,7 +2,7 @@
 
 My leadership profile: how I lead, my experience, and talks and community work.
 
-Live at: https://ma1ab3nn.github.io/website/
+Live at: https://ma1ab3nn.github.io
 
 ## What's here
 - index.html – Home
