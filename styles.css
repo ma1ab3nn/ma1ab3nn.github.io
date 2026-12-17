@@ -196,6 +196,9 @@ details.earlier .roles { margin-top: 32px; margin-left: -28px; }
 .community { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @media (min-width: 760px) { .community { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 .community li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 8px; align-content: start; box-shadow: var(--shadow); }
+.patents { margin-block: 20px 28px; }
+.community .patent-meta { font-size: 14px; color: var(--faint); }
+.patent-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
 .community h3 { font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
 .community p { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
 .more { margin-top: 16px; color: var(--muted); }
